@@ -1,0 +1,44 @@
+const express = require('express');
+const healthRoutes = require('./healthRoutes');
+const authRoutes = require('./authRoutes');
+const projectRoutes = require('./projectRoutes');
+const projectPlanRoutes = require('./projectPlanRoutes');
+const requirementRoutes = require('./requirementRoutes');
+const aiRoutes = require('./aiRoutes');
+const epicRoutes = require('./epicRoutes');
+const userStoryRoutes = require('./userStoryRoutes');
+const acceptanceCriteriaRoutes = require('./acceptanceCriteriaRoutes');
+const productBacklogRoutes = require('./productBacklogRoutes');
+const sprintRoutes = require('./sprintRoutes');
+const taskRoutes = require('./taskRoutes');
+const testingRoutes = require('./testingRoutes');
+const changeRequestRoutes = require('./changeRequestRoutes');
+const iterationRoutes = require('./iterationRoutes');
+const developmentRoutes = require('./developmentRoutes');
+const kanbanRoutes = require('./kanbanRoutes');
+const workflowRoutes = require('./workflowRoutes');
+const analyticsRoutes = require('./analyticsRoutes');
+
+const router = express.Router();
+
+router.use('/health', healthRoutes);
+router.use('/auth', authRoutes);
+router.use('/projects', projectRoutes);
+router.use('/projects/:projectId/plan', projectPlanRoutes);
+router.use('/projects/:projectId/requirements', requirementRoutes);
+router.use('/projects/:projectId/ai', aiRoutes);
+router.use('/projects/:projectId/epics', epicRoutes);
+router.use('/projects/:projectId/stories', userStoryRoutes);
+router.use('/projects/:projectId/acceptance-criteria', acceptanceCriteriaRoutes);
+router.use('/projects/:projectId/backlog', productBacklogRoutes);
+router.use('/projects/:projectId/sprints', sprintRoutes);
+router.use('/projects/:projectId/tasks', taskRoutes);
+router.use('/projects/:projectId/testing', testingRoutes);
+router.use('/projects/:projectId/changes', changeRequestRoutes);
+router.use('/projects/:projectId/iterations', iterationRoutes);
+router.use('/projects/:projectId/development', developmentRoutes);
+router.use('/projects/:projectId/kanban', kanbanRoutes);
+router.use('/projects/:projectId/workflow', workflowRoutes);
+router.use('/projects/:projectId/analytics', analyticsRoutes);
+
+module.exports = router;
